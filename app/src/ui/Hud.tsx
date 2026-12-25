@@ -97,22 +97,23 @@ export function Hud({ snap, controller }: HudProps) {
               <div className="evade-track"><div className="evade-fill" style={{ width: `${(snap.evading ? snap.evadeProgress : 0) * 100}%` }} /></div>
             )}
           </div>
-          <button type="button" className="icon-btn" onPointerDown={noFocus} onClick={() => controller?.toggleMap()} title="Map (M)">MAP</button>
-          <button type="button" className="icon-btn" onPointerDown={noFocus} onClick={() => controller?.cycleCamera()} title="Camera view (C)">CAM</button>
+          <button type="button" className="icon-btn" onPointerDown={noFocus} onClick={() => controller?.toggleMap()} title="Map (M)" aria-label="Open map (M)">MAP</button>
+          <button type="button" className="icon-btn" onPointerDown={noFocus} onClick={() => controller?.cycleCamera()} title="Camera view (C)" aria-label="Change camera view (C)">CAM</button>
           <button
             type="button"
             className={`icon-btn ${snap.touchMode ? "active" : ""}`}
             onPointerDown={noFocus}
             onClick={() => controller?.toggleTouchMode()}
             title="Toggle mobile touch controls"
+            aria-label={snap.touchMode ? "Disable touch controls" : "Enable touch controls"}
             data-testid="touch-toggle"
           >
             <span className="wide-label">{snap.touchMode ? "TOUCH ON" : "TOUCH"}</span><span className="narrow-label">TCH</span>
           </button>
-          <button type="button" className={`icon-btn ${snap.muted ? "active" : ""}`} onPointerDown={noFocus} onClick={() => controller?.toggleMute()} title="Mute (Bangla voice + music)">
+          <button type="button" className={`icon-btn ${snap.muted ? "active" : ""}`} onPointerDown={noFocus} onClick={() => controller?.toggleMute()} title="Mute (Bangla voice + music)" aria-label={snap.muted ? "Turn sound on" : "Turn sound off"}>
             {snap.muted ? "MUTE" : "SND"}
           </button>
-          <button type="button" className="icon-btn" onPointerDown={noFocus} onClick={() => controller?.pause()} title="Pause (Esc)" data-testid="pause-btn">❚❚</button>
+          <button type="button" className="icon-btn" onPointerDown={noFocus} onClick={() => controller?.pause()} title="Pause (Esc)" aria-label="Pause game (Esc)" data-testid="pause-btn">❚❚</button>
         </div>
       </div>
 
@@ -187,6 +188,7 @@ export function Hud({ snap, controller }: HudProps) {
               onPointerDown={noFocus}
               onClick={() => controller?.selectTechnique(t.id)}
               title={`${t.name} (${t.key}) — ${t.owned ? (t.kind === "gun" ? "Gun" : `${t.ce} CE`) : "Buy at Surplus"}`}
+              aria-label={`${t.name}, key ${t.key}${t.owned ? "" : ", locked"}`}
             >
               <span className="t-key">{t.key}</span>
               <span className="t-name" style={{ color: selected ? t.color : undefined }}>{SHORT_TECH[t.id]}</span>

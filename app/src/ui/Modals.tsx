@@ -120,7 +120,7 @@ export function SettingsModal({ snap, controller }: { snap: HudSnapshot; control
           <span>Graphics Quality</span>
           <select value={s.quality} onChange={(e) => controller?.updateSettings({ quality: e.target.value as typeof s.quality })}>
             <option value="auto">Auto (Adaptive FPS governor)</option>
-            <option value="high">High (Shadows + Bloom + Full draw distance)</option>
+            <option value="high">High (up to 2560x1440, shadows + bloom)</option>
             <option value="medium">Medium (Balanced)</option>
             <option value="low">Low (Fastest)</option>
           </select>

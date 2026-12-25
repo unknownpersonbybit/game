@@ -95,10 +95,12 @@ export interface QualitySpec {
   drawDistance: number;
 }
 
+export const RENDER_TARGET = { width: 2560, height: 1440 } as const;
+
 export const QUALITY_SPECS: Record<QualityTier, QualitySpec> = {
   low: { dprCap: 0.8, shadows: false, shadowSize: 512, bloom: false, maxTraffic: 16, maxPeds: 36, drawDistance: 380 },
   medium: { dprCap: 1.0, shadows: true, shadowSize: 1024, bloom: false, maxTraffic: 23, maxPeds: 52, drawDistance: 500 },
-  high: { dprCap: 1.4, shadows: true, shadowSize: 2048, bloom: true, maxTraffic: 28, maxPeds: 64, drawDistance: 640 },
+  high: { dprCap: 2.0, shadows: true, shadowSize: 2048, bloom: true, maxTraffic: 28, maxPeds: 64, drawDistance: 640 },
 };
 
 export const WEAPONS = {

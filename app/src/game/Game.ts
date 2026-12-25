@@ -7,7 +7,7 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { GameLoop } from "./engine";
 import { GameStateMachine } from "./state";
 import type { GameState } from "./state";
-import { QUALITY_SPECS, type QualitySetting, type QualityTier, type TechniqueId } from "./config";
+import { QUALITY_SPECS, RENDER_TARGET, type QualitySetting, type QualityTier, type TechniqueId } from "./config";
 import { clamp, mulberry32 } from "./math";
 import { Input } from "./input";
 import { SoundEngine } from "./sound";
@@ -261,7 +261,10 @@ export class Game implements GameController {
 
   private effectiveDpr(): number {
     const spec = QUALITY_SPECS[this.qualityTier];
-    return Math.min(window.devicePixelRatio || 1, spec.dprCap) * this.dprScale;
+    const w = Math.max(1, this.canvas.clientWidth || window.innerWidth);
+    const h = Math.max(1, this.canvas.clientHeight || window.innerHeight);
+    const targetCap = Math.min(RENDER_TARGET.width / w, RENDER_TARGET.height / h);
+    return Math.min(window.devicePixelRatio || 1, spec.dprCap, targetCap) * this.dprScale;
   }
 
   private resizeBuffers(): void {

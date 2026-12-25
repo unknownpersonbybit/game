@@ -52,6 +52,10 @@ interface DomainState {
 
 const _down = new THREE.Vector3(0, -1, 0);
 
+function nonIndexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  return g.index ? g.toNonIndexed() : g;
+}
+
 function makeBoneShrine(): THREE.Group {
   const g = new THREE.Group();
   const boneMat = new THREE.MeshStandardMaterial({ color: 0xd8cfc0, roughness: 0.62, metalness: 0.05 });
@@ -65,7 +69,7 @@ function makeBoneShrine(): THREE.Group {
     const r = 1.2 + (i % 7) * 0.55;
     const s = new THREE.IcosahedronGeometry(0.34 + (i % 3) * 0.08, 0);
     s.translate(Math.cos(a) * r, 0.28 + (i % 4) * 0.22, Math.sin(a) * r);
-    bones.push(s.toNonIndexed());
+    bones.push(nonIndexed(s));
   }
   // Rib arches curving upward
   for (let i = 0; i < 12; i++) {
@@ -78,7 +82,7 @@ function makeBoneShrine(): THREE.Group {
       seg.rotateZ(Math.atan2(rad - 4.6 * Math.cos(((k + 1) / 6) * Math.PI * 0.42), 0.9));
       seg.rotateY(-ang + Math.PI / 2);
       seg.translate(Math.cos(ang) * rad, y, Math.sin(ang) * rad);
-      bones.push(seg.toNonIndexed());
+      bones.push(nonIndexed(seg));
     }
   }
   const boneGeo = mergeGeometries(bones, false)!;

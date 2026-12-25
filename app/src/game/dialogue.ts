@@ -62,6 +62,7 @@ export class DialogueSystem {
 
   setMuted(m: boolean): void {
     this.muted = m;
+    this.sound.setDialogueDucked(!m && this.current !== null);
     if (this.masterVoice && this.sound.context()) {
       this.masterVoice.gain.setTargetAtTime(m ? 0 : 0.95, this.sound.context()!.currentTime, 0.03);
     }
@@ -77,20 +78,34 @@ export class DialogueSystem {
 
       this.normalBus = ctx.createGain();
       this.normalBus.gain.value = 1;
-      this.normalBus.connect(this.masterVoice);
+      const voiceHighpass = ctx.createBiquadFilter();
+      voiceHighpass.type = "highpass";
+      voiceHighpass.frequency.value = 100;
+      voiceHighpass.Q.value = 0.7;
+      const voicePresence = ctx.createBiquadFilter();
+      voicePresence.type = "peaking";
+      voicePresence.frequency.value = 2600;
+      voicePresence.Q.value = 0.9;
+      voicePresence.gain.value = 2;
+      const voiceComp = ctx.createDynamicsCompressor();
+      voiceComp.threshold.value = -20;
+      voiceComp.ratio.value = 3;
+      voiceComp.attack.value = 0.006;
+      voiceComp.release.value = 0.16;
+      this.normalBus.connect(voiceHighpass).connect(voicePresence).connect(voiceComp).connect(this.masterVoice);
 
-      // Walkie-talkie radio filter chain (highpass 550 Hz, lowpass 2600 Hz)
+      // Keep radio dialogue intelligible while retaining a lightly filtered radio tone.
       const hp = ctx.createBiquadFilter();
       hp.type = "highpass";
-      hp.frequency.value = 550;
+      hp.frequency.value = 240;
       const lp = ctx.createBiquadFilter();
       lp.type = "lowpass";
-      lp.frequency.value = 2650;
+      lp.frequency.value = 4800;
       const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -18;
-      comp.ratio.value = 8;
+      comp.threshold.value = -20;
+      comp.ratio.value = 4;
       this.radioBus = ctx.createGain();
-      this.radioBus.gain.value = 1.4;
+      this.radioBus.gain.value = 1.1;
       this.radioBus.connect(hp).connect(lp).connect(comp).connect(this.masterVoice);
     }
     return true;
@@ -230,6 +245,7 @@ export class DialogueSystem {
     this.stopCurrent(); // increments token
     const myToken = this.token;
     this.current = line;
+    this.sound.setDialogueDucked(!this.muted);
     this.currentPriority = priority;
     const now = performance.now();
     const ms = Math.max(1200, line.dur * 1000);
@@ -275,6 +291,8 @@ export class DialogueSystem {
       for (let i = 1; i < this.queue.length; i++) if (this.queue[i].priority > this.queue[bestIdx].priority) bestIdx = i;
       const next = this.queue.splice(bestIdx, 1)[0];
       this.playNow(next.line, next.priority);
+    } else {
+      this.sound.setDialogueDucked(!this.muted && this.current !== null);
     }
   }
 
@@ -284,6 +302,7 @@ export class DialogueSystem {
     this.queue.length = 0;
     this.stopCurrent();
     this.subtitle = null;
+    this.sound.setDialogueDucked(false);
   }
 
   dispose(): void {

@@ -8,8 +8,12 @@ import { baseTerrainHeight, groundHeightAt } from "./worldData";
 import type { Effects } from "./effects";
 import { mulberry32 } from "./math";
 
+function nonIndexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  return g.index ? g.toNonIndexed() : g;
+}
+
 function colored(g: THREE.BufferGeometry, hex: number, boost = 1): THREE.BufferGeometry {
-  const ng = g.index ? g.toNonIndexed() : g;
+  const ng = nonIndexed(g);
   ng.deleteAttribute("uv");
   const n = ng.attributes.position.count;
   const c = new THREE.Color(hex).multiplyScalar(boost);
@@ -22,7 +26,7 @@ function colored(g: THREE.BufferGeometry, hex: number, boost = 1): THREE.BufferG
 }
 
 function keepUv(g: THREE.BufferGeometry): THREE.BufferGeometry {
-  const ng = g.index ? g.toNonIndexed() : g;
+  const ng = nonIndexed(g);
   if (!ng.attributes.uv) {
     ng.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(ng.attributes.position.count * 2), 2));
   }
@@ -201,7 +205,7 @@ export class CityMesh {
     const lawnGeos: THREE.BufferGeometry[] = [];
     for (const l of this.world.lawns) {
       const g = new THREE.PlaneGeometry(l.w, l.d).rotateX(-Math.PI / 2).translate(l.x, 0.025, l.z);
-      const ng = g.toNonIndexed();
+      const ng = nonIndexed(g);
       ng.deleteAttribute("uv");
       const n = ng.attributes.position.count;
       const col = new THREE.Color(l.color);
@@ -268,7 +272,7 @@ export class CityMesh {
         const u = uv.getX(i), v = uv.getY(i);
         uv.setXY(i, u * (w / 12), v * (d / 12));
       }
-      target.push(g.toNonIndexed());
+      target.push(nonIndexed(g));
     };
 
     // Modern avenues (along Z at each X_ROADS) and streets (along X at each Z_ROADS), non-overlapping
@@ -363,7 +367,7 @@ export class CityMesh {
     // Castle forecourt cobble plaza & courtyard terrace
     addRoadStrip(0, -322, 44, 18, cobbleGeos);
     const terraceTop = new THREE.PlaneGeometry(52, 30).rotateX(-Math.PI / 2).translate(0, 2.53, -353);
-    cobbleGeos.push(terraceTop.toNonIndexed());
+    cobbleGeos.push(nonIndexed(terraceTop));
     // Castle ramp surface
     cobbleGeos.push(makeSlopedStrip(0, -330, 0.03, -338, 2.53, 23));
 
@@ -424,7 +428,7 @@ export class CityMesh {
       g.translate((d.minX + d.maxX) / 2, d.y - 0.16, (d.minZ + d.maxZ) / 2);
       const uv = g.attributes.uv as THREE.BufferAttribute;
       for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * ((d.maxX - d.minX) / 6), uv.getY(i) * ((d.maxZ - d.minZ) / 6));
-      deckGeos.push(g.toNonIndexed());
+      deckGeos.push(nonIndexed(g));
       for (let px = d.minX + 2; px <= d.maxX - 1; px += 8) {
         for (const pz of [d.minZ + 0.8, d.maxZ - 0.8]) {
           pilingGeos.push(colored(new THREE.CylinderGeometry(0.32, 0.36, 4.5, 8).translate(px, d.y - 2.3, pz), 0x4d3826));
@@ -435,7 +439,7 @@ export class CityMesh {
     const bw = new THREE.BoxGeometry(4.5, 0.12, 400).translate(-201.2, 0.05, 0);
     const bwUv = bw.attributes.uv as THREE.BufferAttribute;
     for (let i = 0; i < bwUv.count; i++) bwUv.setXY(i, bwUv.getX(i) * 0.8, bwUv.getY(i) * 66);
-    deckGeos.push(bw.toNonIndexed());
+    deckGeos.push(nonIndexed(bw));
 
     const dm = new THREE.Mesh(mergeClean(deckGeos), new THREE.MeshStandardMaterial({ map: plankTex, roughness: 0.82 }));
     dm.receiveShadow = true;
@@ -756,9 +760,9 @@ export class CityMesh {
       return new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.8 });
     });
     const clumpGeo = mergeClean([
-      new THREE.PlaneGeometry(1.15, 1.15).toNonIndexed(),
-      new THREE.PlaneGeometry(1.15, 1.15).rotateY(Math.PI / 3).toNonIndexed(),
-      new THREE.PlaneGeometry(1.15, 1.15).rotateY((Math.PI * 2) / 3).toNonIndexed(),
+      nonIndexed(new THREE.PlaneGeometry(1.15, 1.15)),
+      nonIndexed(new THREE.PlaneGeometry(1.15, 1.15).rotateY(Math.PI / 3)),
+      nonIndexed(new THREE.PlaneGeometry(1.15, 1.15).rotateY((Math.PI * 2) / 3)),
     ]);
     clumpGeo.translate(0, 0.54, 0);
 
@@ -1457,7 +1461,7 @@ function makePalmTrunkGeo(): THREE.BufferGeometry {
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
-  return g.toNonIndexed();
+  return nonIndexed(g);
 }
 
 function makeSingleFrond(len: number, width: number): THREE.BufferGeometry {
@@ -1488,7 +1492,7 @@ function makeSingleFrond(len: number, width: number): THREE.BufferGeometry {
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(indices);
   g.computeVertexNormals();
-  return g.toNonIndexed();
+  return nonIndexed(g);
 }
 
 function makePalmCrownGeo(): THREE.BufferGeometry {
@@ -1532,7 +1536,7 @@ function makeCanopyGeo(seed: number): THREE.BufferGeometry {
   const N = 46;
   for (let i = 0; i < N; i++) {
     const size = 2.7 + rng() * 1.4;
-    const g = new THREE.PlaneGeometry(size, size).toNonIndexed();
+    const g = nonIndexed(new THREE.PlaneGeometry(size, size));
     const a = rng() * Math.PI * 2;
     const elev = (rng() - 0.35) * Math.PI * 0.85;
     const r = Math.pow(rng(), 0.45) * 3.1;

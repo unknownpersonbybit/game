@@ -198,6 +198,9 @@ const probe = await page.evaluate(() => !!window.__gameProbe);
 if (probe) {
   const dW = await deltaAfter("KeyW");
   if (dW && dW.dz >= -0.05) fail(`W did not move forward (dz=${dW?.dz.toFixed(3)}) — direction mapping looks reversed`);
+  if (dW && Math.hypot(dW.dx, dW.dz) > 2) {
+    fail(`Walking moved ${Math.hypot(dW.dx, dW.dz).toFixed(2)}m in 500ms — on-foot movement is too fast`);
+  }
   const dD = await deltaAfter("KeyD");
   if (dD && dD.dx <= 0.05) fail(`D did not move right (dx=${dD?.dx.toFixed(3)}) — direction mapping looks reversed`);
 } else {

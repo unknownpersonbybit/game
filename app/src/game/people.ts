@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { SIM, X_ROADS, Z_ROADS, BRIDGE_XS, CROSS_STREETS_Z, LANE_OFFSET } from "./config";
 import { clamp, damp, lerp, wrapAngle, lerpAngle, mulberry32, type RayHit } from "./math";
-import { computeHumanoid, advanceGait, P, PART_COUNT, type HumanoidMotion } from "./humanoid";
+import { computeHumanoid, advanceGait, createHumanoidPartGeometry, P, PART_COUNT, type HumanoidMotion } from "./humanoid";
 import { groundHeightAt, isInWater, districtAt, type WorldData, type BuildingSpec } from "./worldData";
 import type { Ped } from "./types";
 import type { Effects } from "./effects";
@@ -52,11 +52,15 @@ const COP_SLOTS_END = CIV_SLOTS + SIM.PED_COP_SLOTS; // 64..77
 const SPIRIT_MAX = 14;
 
 const SKIN_TONES = [0xf1c6a4, 0xd9a17c, 0xb87a52, 0x8d5536, 0xe8b894, 0xc68c63];
-const SHIRT_COLORS = [0xff5d8f, 0x38b000, 0x00b4d8, 0xffb703, 0xf8f9fa, 0x7209b7, 0xfb5607, 0x3a86ff, 0x2ec4b6, 0xe63946];
-const PANTS_COLORS = [0x1d3557, 0x2b2d42, 0x3d5a80, 0x4a4e69, 0x212529, 0x6c584c, 0x457b9d];
+const SHIRT_COLORS = [0x526372, 0x667466, 0x9b8064, 0x59607c, 0x885d52, 0xa6a39a, 0x44615d, 0x735d75, 0x263b47, 0x8f7561];
+const PANTS_COLORS = [0x263449, 0x33343a, 0x465567, 0x474852, 0x292a2c, 0x62584f, 0x3e5b68];
 const HAIR_COLORS = [0x151311, 0x2f2018, 0x5c3a21, 0x0c0c0e, 0x8d5524, 0xd4a373];
 const ROBE_COLORS = [0x6d28d9, 0x1d4ed8, 0xb91c1c, 0x0f766e, 0xa21caf, 0x334155, 0x9a3412];
 const SUIT_COLORS = [0x1e293b, 0x27272a, 0x3f3f46, 0x1f2937, 0x312e81];
+
+function nonIndexed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  return g.index ? g.toNonIndexed() : g;
+}
 
 export class PeopleSystem {
   readonly peds: Ped[] = [];
@@ -119,7 +123,6 @@ export class PeopleSystem {
   private RI(a: number, b: number): number { return Math.floor(this.RR(a, b + 0.999)); }
 
   private buildMeshes(): void {
-    const unitBox = new THREE.BoxGeometry(1, 1, 1);
     const matDefs: { rough: number; metal: number; color?: number }[] = [
       { rough: 0.82, metal: 0.02 }, // pelvis
       { rough: 0.58, metal: 0.12 }, // chest
@@ -135,11 +138,20 @@ export class PeopleSystem {
       { rough: 0.82, metal: 0.02 }, // shin R
       { rough: 0.45, metal: 0.08 }, // shoe L
       { rough: 0.45, metal: 0.08 }, // shoe R
+      { rough: 0.78, metal: 0.0 },  // neck
+      { rough: 0.78, metal: 0.0 },  // ear L
+      { rough: 0.78, metal: 0.0 },  // ear R
+      { rough: 0.34, metal: 0.0 },  // eye L
+      { rough: 0.34, metal: 0.0 },  // eye R
+      { rough: 0.28, metal: 0.0 },  // iris L
+      { rough: 0.28, metal: 0.0 },  // iris R
+      { rough: 0.72, metal: 0.0 },  // nose
+      { rough: 0.82, metal: 0.0 },  // mouth
     ];
     for (let i = 0; i < PART_COUNT; i++) {
       const d = matDefs[i];
       const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: d.rough, metalness: d.metal });
-      const im = new THREE.InstancedMesh(unitBox.clone(), mat, MAX_SLOTS);
+      const im = new THREE.InstancedMesh(createHumanoidPartGeometry(i), mat, MAX_SLOTS);
       im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       im.castShadow = true;
       im.receiveShadow = true;
@@ -156,13 +168,11 @@ export class PeopleSystem {
       this.meshes.push(im);
       this.group.add(im);
     }
-    unitBox.dispose();
-
     // Police peaked caps (1 draw call for all officers)
     const crown = new THREE.CylinderGeometry(0.145, 0.155, 0.11, 10).translate(0, 0.05, 0);
     const visor = new THREE.BoxGeometry(0.21, 0.022, 0.13).translate(0, 0.01, 0.14);
     const badge = new THREE.BoxGeometry(0.045, 0.05, 0.02).translate(0, 0.06, 0.152);
-    const capGeo = mergeGeometries([crown.toNonIndexed(), visor.toNonIndexed(), badge.toNonIndexed()], false)!;
+    const capGeo = mergeGeometries([nonIndexed(crown), nonIndexed(visor), nonIndexed(badge)], false)!;
     capGeo.deleteAttribute("uv");
     this.capMesh = new THREE.InstancedMesh(capGeo, new THREE.MeshStandardMaterial({ color: 0x101b33, roughness: 0.55 }), MAX_SLOTS);
     this.capMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -176,24 +186,24 @@ export class PeopleSystem {
     const torso = new THREE.IcosahedronGeometry(0.62, 1);
     torso.scale(1.05, 1.25, 0.9);
     torso.translate(0, 1.05, 0);
-    sBodyParts.push(torso.toNonIndexed());
+    sBodyParts.push(nonIndexed(torso));
     const head = new THREE.IcosahedronGeometry(0.38, 1);
     head.translate(0, 1.78, 0.34);
-    sBodyParts.push(head.toNonIndexed());
+    sBodyParts.push(nonIndexed(head));
     for (const side of [-1, 1]) {
       const arm = new THREE.ConeGeometry(0.18, 1.45, 6);
       arm.rotateX(Math.PI * 0.85);
       arm.rotateZ(side * -0.35);
       arm.translate(side * 0.66, 1.05, 0.35);
-      sBodyParts.push(arm.toNonIndexed());
+      sBodyParts.push(nonIndexed(arm));
       const leg = new THREE.ConeGeometry(0.17, 1.1, 6);
       leg.translate(side * 0.28, 0.42, -0.05);
-      sBodyParts.push(leg.toNonIndexed());
+      sBodyParts.push(nonIndexed(leg));
       for (let sp = 0; sp < 4; sp++) {
         const spike = new THREE.ConeGeometry(0.08, 0.45, 5);
         spike.rotateX(-0.6);
         spike.translate(side * (0.2 + sp * 0.1), 1.45 + sp * 0.08, -0.45);
-        sBodyParts.push(spike.toNonIndexed());
+        sBodyParts.push(nonIndexed(spike));
       }
     }
     const sbGeo = mergeGeometries(sBodyParts, false)!;
@@ -206,7 +216,7 @@ export class PeopleSystem {
     const eL = new THREE.SphereGeometry(0.085, 8, 6).translate(0.14, 1.84, 0.68);
     const eR = new THREE.SphereGeometry(0.085, 8, 6).translate(-0.14, 1.84, 0.68);
     const mouth = new THREE.BoxGeometry(0.3, 0.045, 0.05).translate(0, 1.68, 0.69);
-    const seGeo = mergeGeometries([eL.toNonIndexed(), eR.toNonIndexed(), mouth.toNonIndexed()], false)!;
+    const seGeo = mergeGeometries([nonIndexed(eL), nonIndexed(eR), nonIndexed(mouth)], false)!;
     seGeo.deleteAttribute("uv");
     this.spiritEyeMesh = new THREE.InstancedMesh(seGeo, new THREE.MeshBasicMaterial({ color: 0xd8b4fe, toneMapped: false }), SPIRIT_MAX);
     this.spiritEyeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -336,7 +346,14 @@ export class PeopleSystem {
       case P.FARM_L: case P.FARM_R:
         return (p.variant === 3 && p.kind === "civ") ? 0xb8c4d4 : p.skin;
       case P.HEAD:
+      case P.NECK: case P.EAR_L: case P.EAR_R: case P.NOSE:
         return p.skin;
+      case P.EYE_L: case P.EYE_R:
+        return 0xe9e5db;
+      case P.IRIS_L: case P.IRIS_R:
+        return 0x30231c;
+      case P.MOUTH:
+        return 0x3b2420;
       case P.HAIR:
         if (p.kind === "cop") return p.shirt; // cap under capMesh
         return p.hairColor;

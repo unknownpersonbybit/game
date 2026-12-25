@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { clamp, damp, lerp, wrapAngle, lerpAngle, type RayHit } from "./math";
-import { computeHumanoid, advanceGait, P, PART_COUNT, type HumanoidMotion } from "./humanoid";
+import { computeHumanoid, advanceGait, createHumanoidPartGeometry, P, PART_COUNT, type HumanoidMotion } from "./humanoid";
 import { groundHeightAt, isInWater, districtAt, type WorldData } from "./worldData";
 import { WORLD } from "./config";
 import type { Input } from "./input";
@@ -117,10 +117,8 @@ export class PlayerSystem {
     private vehicles: VehicleSystem,
   ) {
     // Detailed outfit: crimson-lined street jacket over dark tee, chain, shades, sneakers
-    const unitBox = new THREE.BoxGeometry(1, 1, 1);
     for (let i = 0; i < PART_COUNT; i++) {
-      const g = unitBox.clone();
-      this.parts.push(makePart(g, 0xffffff));
+      this.parts.push(makePart(createHumanoidPartGeometry(i), 0xffffff));
     }
     const skin = 0xc68c63, jacket = 0x2d3f78, jacketDark = 0x22315e, tee = 0xf0ece2, pants = 0x262d42, hair = 0x1b1524, shoe = 0xf5f5f7;
     const colorOf = (i: number) => {
@@ -129,6 +127,9 @@ export class PlayerSystem {
         case P.CHEST: return jacket;
         case P.HEAD: return skin;
         case P.HAIR: return hair;
+        case P.NECK: case P.EAR_L: case P.EAR_R: case P.NOSE: return skin;
+        case P.EYE_L: case P.EYE_R: return 0xe9e5db;
+        case P.IRIS_L: case P.IRIS_R: case P.MOUTH: return 0x251b18;
         case P.UARM_L: case P.UARM_R: return jacket;
         case P.FARM_L: case P.FARM_R: return skin;
         case P.THIGH_L: case P.THIGH_R: return pants;
@@ -142,8 +143,6 @@ export class PlayerSystem {
       (m.material as THREE.MeshStandardMaterial).color.setHex(colorOf(i));
       this.group.add(m);
     }
-    unitBox.dispose();
-
     // Gold chain on chest
     const chain = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.016, 6, 18), new THREE.MeshStandardMaterial({ color: 0xf5c542, roughness: 0.25, metalness: 0.9 }));
     chain.rotation.x = Math.PI * 0.42;
@@ -466,7 +465,7 @@ export class PlayerSystem {
     this.crouch = damp(this.crouch, wantCrouch ? 1 : 0, 12, dt);
     this.sprinting = wantSprint && this.swimming === false;
 
-    let maxSpeed = this.swimming ? (wantSprint ? 6.0 : 4.2) : (wantCrouch ? 2.1 : (wantSprint ? 9.4 : 6.2));
+    let maxSpeed = this.swimming ? (wantSprint ? 3.6 : 2.1) : (wantCrouch ? 1.55 : (wantSprint ? 6.8 : 3.6));
     if (this.meleeT > 0) maxSpeed *= 0.45;
 
     // Camera-relative move direction
@@ -484,9 +483,9 @@ export class PlayerSystem {
 
     const targetVx = wx * maxSpeed * (this.meleeT > 0.25 ? 0.7 : mag);
     const targetVz = wz * maxSpeed * (this.meleeT > 0.25 ? 0.7 : mag);
-    const accel = this.grounded || this.swimming ? 22 : 7.5;
-    this.vx = damp(this.vx, targetVx, accel * 0.35, dt);
-    this.vz = damp(this.vz, targetVz, accel * 0.35, dt);
+    const response = this.swimming ? 3.2 : this.grounded ? (mag > 0.01 ? 5.8 : 7.2) : 2.4;
+    this.vx = damp(this.vx, targetVx, response, dt);
+    this.vz = damp(this.vz, targetVz, response, dt);
 
     // Aiming or melee locks facing to camera direction
     const aiming = controlsEnabled && (this.aimAmount > 0.25 || this.meleeT > 0);

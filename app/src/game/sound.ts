@@ -42,6 +42,7 @@ export class SoundEngine {
   private nextNoteTime = 0;
   private step = 0;
   private musicIntensity = 0;
+  private dialogueDucked = false;
   private sirenClock = 0;
   private crashCd = 0;
   private hornCd = 0;
@@ -87,6 +88,10 @@ export class SoundEngine {
     if (this.master && this.ctx) {
       this.master.gain.setTargetAtTime(m ? 0 : 0.62, this.ctx.currentTime, 0.03);
     }
+  }
+
+  setDialogueDucked(ducked: boolean): void {
+    this.dialogueDucked = ducked;
   }
 
   toggleMute(): boolean {
@@ -216,7 +221,7 @@ export class SoundEngine {
     }
     this.musicIntensity = s.playing ? s.intensity : 0.12;
     if (this.musicBus) {
-      this.musicBus.gain.setTargetAtTime(s.playing ? 0.5 : 0.3, t, 0.2);
+      this.musicBus.gain.setTargetAtTime(this.dialogueDucked ? 0.14 : (s.playing ? 0.5 : 0.3), t, 0.2);
     }
   }
 

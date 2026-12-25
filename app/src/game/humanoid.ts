@@ -1,4 +1,4 @@
-import { Matrix4, Quaternion, Vector3, Euler } from "three";
+import { BoxGeometry, BufferGeometry, CapsuleGeometry, Matrix4, Quaternion, SphereGeometry, Vector3, Euler } from "three";
 
 /**
  * Analytic two-bone IK humanoid rig shared by the player and all NPCs.
@@ -21,9 +21,51 @@ export const P = {
   SHIN_R: 11,
   SHOE_L: 12,
   SHOE_R: 13,
+  NECK: 14,
+  EAR_L: 15,
+  EAR_R: 16,
+  EYE_L: 17,
+  EYE_R: 18,
+  IRIS_L: 19,
+  IRIS_R: 20,
+  NOSE: 21,
+  MOUTH: 22,
 } as const;
 
-export const PART_COUNT = 14;
+export const PART_COUNT = 23;
+
+export function createHumanoidPartGeometry(part: number): BufferGeometry {
+  switch (part) {
+    case P.PELVIS:
+    case P.CHEST:
+    case P.HEAD:
+      return new SphereGeometry(0.5, 16, 12);
+    case P.HAIR:
+      return new SphereGeometry(0.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
+    case P.UARM_L:
+    case P.FARM_L:
+    case P.UARM_R:
+    case P.FARM_R:
+    case P.THIGH_L:
+    case P.SHIN_L:
+    case P.THIGH_R:
+    case P.SHIN_R:
+      return new CapsuleGeometry(0.5, 0.08, 4, 10);
+    case P.NECK:
+      return new CapsuleGeometry(0.5, 0.18, 4, 10);
+    case P.EAR_L:
+    case P.EAR_R:
+    case P.EYE_L:
+    case P.EYE_R:
+    case P.IRIS_L:
+    case P.IRIS_R:
+    case P.NOSE:
+    case P.MOUTH:
+      return new SphereGeometry(0.5, 12, 8);
+    default:
+      return new BoxGeometry(1, 1, 1);
+  }
+}
 
 export interface HumanoidMotion {
   heading: number;
@@ -243,6 +285,24 @@ export function computeHumanoid(m: HumanoidMotion, x: number, y: number, z: numb
   writeBlock(out, P.HEAD, headPos, qHead, 0.23, 0.26, 0.24, s);
   hairPos.set(0, 0.09, -0.018).applyQuaternion(qHead).add(headPos);
   writeBlock(out, P.HAIR, hairPos, qHead, 0.245, 0.12, 0.255, s);
+  tmpOff.set(0, pelvisY + 0.54, 0.015);
+  writeBlock(out, P.NECK, tmpOff, qChest, 0.09, 0.16, 0.09, s);
+  tmpOff.set(0.116, 0, 0).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.EAR_L, tmpOff, qHead, 0.03, 0.05, 0.032, s);
+  tmpOff.set(-0.116, 0, 0).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.EAR_R, tmpOff, qHead, 0.03, 0.05, 0.032, s);
+  tmpOff.set(0.052, 0.018, 0.108).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.EYE_L, tmpOff, qHead, 0.026, 0.018, 0.014, s);
+  tmpOff.set(-0.052, 0.018, 0.108).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.EYE_R, tmpOff, qHead, 0.026, 0.018, 0.014, s);
+  tmpOff.set(0.052, 0.018, 0.12).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.IRIS_L, tmpOff, qHead, 0.012, 0.014, 0.008, s);
+  tmpOff.set(-0.052, 0.018, 0.12).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.IRIS_R, tmpOff, qHead, 0.012, 0.014, 0.008, s);
+  tmpOff.set(0, -0.02, 0.116).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.NOSE, tmpOff, qHead, 0.027, 0.038, 0.032, s);
+  tmpOff.set(0, -0.072, 0.104).applyQuaternion(qHead).add(headPos);
+  writeBlock(out, P.MOUTH, tmpOff, qHead, 0.04, 0.009, 0.012, s);
 
   // Shoulders
   shL.set(0.235, 0.2, 0.01).applyQuaternion(qChest).add(chestPos);
