@@ -1,0 +1,650 @@
+[
+ {
+  "id": "s1_start",
+  "file": "s1_start.mp3",
+  "dur": 9.82,
+  "speaker": "Marisol",
+  "bn": "অরিফ, স্বাগতম সানসেট কাউন্টিতে! তোমার সায়ান গাড়িটা সামনে রাস্তায় দাঁড়িয়ে আছে। গাড়িতে উঠে ওশান ড্রাইভ ধরে আমার ডাইনারে চলে আয়।",
+  "en": "Welcome to Sunset County! Your cyan ride is parked ahead on the road. Get in and drive down Ocean Drive to my diner."
+ },
+ {
+  "id": "s1_pass",
+  "file": "s1_pass.mp3",
+  "dur": 8.54,
+  "speaker": "Marisol",
+  "bn": "দারুণ এসেছে! শহরটা ছোট, কিন্তু কাজ অনেক বড়। এখন থেকে ম্যাপে হলুদ চিহ্ন দেখলেই কাজের কথা বুঝবে।",
+  "en": "Nice driving! The city is small, but the jobs are big. Follow the yellow markers on your map."
+ },
+ {
+  "id": "s2_start",
+  "file": "s2_start.mp3",
+  "dur": 7.1,
+  "speaker": "Marisol",
+  "bn": "তিন জায়গায় প্যাকেজ পাঠাতে হবে, ডাউনটাউন, নিওন মার্কেট আর লিটল পালমা। দ্রুত যাও, টাইমার চলছে!",
+  "en": "Deliver packages to three spots — Downtown, Neon Market, and Little Palma. Move fast, the clock is running!"
+ },
+ {
+  "id": "s2_pass",
+  "file": "s2_pass.mp3",
+  "dur": 5.81,
+  "speaker": "Marisol",
+  "bn": "পুরো প্যাকেজ সময়ের মধ্যে পৌঁছে গেছে। তোমার নাম এখন কাস্টমারদের মুখে মুখে!",
+  "en": "Every package arrived on time. Your name is on everyone's lips now."
+ },
+ {
+  "id": "s3_start",
+  "file": "s3_start.mp3",
+  "dur": 9.65,
+  "speaker": "Slick Vic",
+  "bn": "শোনো বাচ্চা, ডাউনটাউনের অ্যাপেক্স শোরুম থেকে লাল কুপে গাড়িটা তুলে এনে আমার হারবার লকআপে দিয়ে যা। পুলিশ পিছে পড়লে মোটামুটি দেয়াল ধরে চালাইস না!",
+  "en": "Listen kid, lift the red coupe from Apex showroom downtown and bring it to my Harbor lockup. If cops chase, don't bounce off walls!"
+ },
+ {
+  "id": "s3_pass",
+  "file": "s3_pass.mp3",
+  "dur": 6.6,
+  "speaker": "Slick Vic",
+  "bn": "গাড়িটা দেখ! একদম কাঁপা না। ভিক তোমাকে পছন্দ করলো, জানিয়ে রাখো।",
+  "en": "Look at that paint — barely a scratch. Vic likes you, remember that."
+ },
+ {
+  "id": "s4_start",
+  "file": "s4_start.mp3",
+  "dur": 10.3,
+  "speaker": "Club Nova Promoter",
+  "bn": "রাতের রেস শুরু হয়ে গেছে! অশান ড্রাইভ থেকে পুরো নিয়ন লুপ ঘুরে প্রথম এসে দেখাও। তিনজন প্রতিপক্ষ রাস্তায় অপেক্ষা করছে।",
+  "en": "The night race is on! Loop from Ocean Drive through Neon and finish first. Three rivals are already lined up."
+ },
+ {
+  "id": "s4_pass",
+  "file": "s4_pass.mp3",
+  "dur": 8.83,
+  "speaker": "Club Nova Promoter",
+  "bn": "অসাধারণ! সবাই রেসিং কিং বলে আজ থেকে তোমাকে। নাইট ক্লাবের দরজা তোমার জন্য সবসময় খোলা!",
+  "en": "Unbelievable! They'll call you Racing King from today. Club doors stay open for you forever."
+ },
+ {
+  "id": "s5_start",
+  "file": "s5_start.mp3",
+  "dur": 9.98,
+  "speaker": "Slick Vic",
+  "bn": "হারবারের নয় নম্বর গুদামে একটা ব্যাগ রাখা আছে। নিলে সাথে সাথে গরম পুলিশ হবে, তাই কোনোদিন পাস্তার ছুঁড়ে পালাও বা গ্যারেজে ঢুকে পেইন্ট বদলাও।",
+  "en": "A bag is waiting in Harbor Warehouse Nine. Grab it and heat comes instantly. Use back alleys or a spray shop to lose the heat."
+ },
+ {
+  "id": "s5_pass",
+  "file": "s5_pass.mp3",
+  "dur": 5.45,
+  "speaker": "Slick Vic",
+  "bn": "তিন তারা পুলিশ থেকে বাঁচলে নাকি? তুমি সত্যিই জাদুকরের মতো পালাও!",
+  "en": "You escaped three-star heat? You slip away like a magician!"
+ },
+ {
+  "id": "s6_start",
+  "file": "s6_start.mp3",
+  "dur": 11.38,
+  "speaker": "Club Nova VIP",
+  "bn": "আমার ক্লায়েন্ট ক্লাব নোভায় অপেক্ষা করছেন। তাকে নিরাপদে সমুদ্রতীরের পিয়ার পার্টিতে পৌঁছে দাও। মাথা খারাপদের গাড়ি পিছে লাগবে, ঠেকিয়ে রাখো!",
+  "en": "My client is waiting at Club Nova. Get them safely to the beach pier party. Rival cars will tail you — keep them off!"
+ },
+ {
+  "id": "s6_pass",
+  "file": "s6_pass.mp3",
+  "dur": 5.66,
+  "speaker": "Club Nova VIP",
+  "bn": "নিরাপদে পৌঁছে দিয়েছো! তোমার মতো বডিগার্ড এই শহরে একটাই।",
+  "en": "Delivered safe and sound! A bodyguard like you is one of a kind in this city."
+ },
+ {
+  "id": "s7_start",
+  "file": "s7_start.mp3",
+  "dur": 8.64,
+  "speaker": "Arif",
+  "bn": "সাঁতার কেটে পালানোর আগে রাস্তার র‍্যাম্পগুলোতে নিজের গাড়ি চালাও। ফায়ারবল বা ফুল গ্যাসে উড়ে যাও, পুলিশ কিছুই পারবে না!",
+  "en": "Before you run, push your ride off the street ramps. Fly on full gas and the cops won't touch you!"
+ },
+ {
+  "id": "s7_pass",
+  "file": "s7_pass.mp3",
+  "dur": 6.29,
+  "speaker": "Arif",
+  "bn": "চারটা র‍্যাম্পেই উড়ে গেলাম! এই সানসেট কাউন্টিতে এখন আমার হাতে পুরো শহর।",
+  "en": "Flew off all four ramps! This whole city is in my hands now."
+ },
+ {
+  "id": "s8_start",
+  "file": "s8_start.mp3",
+  "dur": 10.22,
+  "speaker": "Slick Vic",
+  "bn": "শেষ বড় খেলা। ক্রাউন ব্যাংকের সামনে টাকার ব্যাগ নাও, তিনটা চিহ্নিত ঠিকানায় পৌঁছে দাও, তারপর পুলিশ ছেড়ে যাওয়ার পর সানসেট পিয়ারে চলে আয়।",
+  "en": "The final score. Grab the cash case at Crown Bank, hit three drop points, then lose the heat and reach Sunset Pier."
+ },
+ {
+  "id": "s8_pass",
+  "file": "s8_pass.mp3",
+  "dur": 7.44,
+  "speaker": "Marisol",
+  "bn": "তুমি সত্যিই সানসেট কাউন্টির রাজা হয়ে গেছো! আকাশে আতশবাজি ফুটছে, পুরো শহর তোমার জন্য উৎসব করছে!",
+  "en": "You really became the King of Sunset County! Fireworks in the sky — the whole city celebrates you!"
+ },
+ {
+  "id": "jk_intro",
+  "file": "jk_intro.mp3",
+  "dur": 9.05,
+  "speaker": "Arif",
+  "bn": "এই শহরে অভিশাপ শক্তি এসে গেছে। চার থেকে নয় নম্বর কী চাপলে মানুষের বন্দুক নয়, জাদুকরের কার্সড টেকনিক বের হবে!",
+  "en": "Cursed energy has hit this city. Keys four through nine don't fire guns — they unleash sorcerer cursed techniques!"
+ },
+ {
+  "id": "jk_dismantle",
+  "file": "jk_dismantle.mp3",
+  "dur": 7.58,
+  "speaker": "Cursed Voice",
+  "bn": "ডিসম্যান্টেল! কাটো, চিপস করা ক্ষুর! পাথর, লোহা, মানুষ সব কেটে ঝরে পড়ুক।",
+  "en": "Dismantle! Cut through everything — stone, steel, all of it!"
+ },
+ {
+  "id": "jk_red",
+  "file": "jk_red.mp3",
+  "dur": 5.09,
+  "speaker": "Arif",
+  "bn": "কার্সড টেকনিক রিভার্সাল — লাল! দূরে সরে যাও!",
+  "en": "Cursed Technique Reversal — Red! Get blown away!"
+ },
+ {
+  "id": "jk_blue",
+  "file": "jk_blue.mp3",
+  "dur": 5.14,
+  "speaker": "Arif",
+  "bn": "কার্সড টেকনিক — নীল! সবকিছু এখানে টেনে আনো!",
+  "en": "Cursed Technique — Blue! Pull everything in!"
+ },
+ {
+  "id": "jk_purple",
+  "file": "jk_purple.mp3",
+  "dur": 8.35,
+  "speaker": "Arif",
+  "bn": "কার্সড টেকনিক — হলো পার্পেল। নীল আর লাল মিলে মিলে যাও... সব মুছে ফেলো!",
+  "en": "Hollow Purple. Blue and Red combine... erase it all!"
+ },
+ {
+  "id": "jk_blackflash",
+  "file": "jk_blackflash.mp3",
+  "dur": 4.34,
+  "speaker": "Arif",
+  "bn": "ব্ল্যাক ফ্ল্যাশ! অভিশাপের লাল কালো বিদ্যুৎ!",
+  "en": "Black Flash! Crimson-black cursed lightning!"
+ },
+ {
+  "id": "jk_blackflash_combo",
+  "file": "jk_blackflash_combo.mp3",
+  "dur": 4.49,
+  "speaker": "Arif",
+  "bn": "আরেকটা ব্ল্যাক ফ্ল্যাশ! কী মজা, জমে উঠছে!",
+  "en": "Another Black Flash! This feeling — it's electric!"
+ },
+ {
+  "id": "jk_domain_malevolent",
+  "file": "jk_domain_malevolent.mp3",
+  "dur": 7.44,
+  "speaker": "Malevolent Shrine",
+  "bn": "ডোমেইন এক্সপ্যানশন — ম্যালেভোলেন্ট শ্রাইন। এই বর্ডারের ভেতরে একটাও মাছি বাঁচবে না!",
+  "en": "Domain Expansion — Malevolent Shrine. Nothing inside this barrier survives!"
+ },
+ {
+  "id": "jk_domain_void",
+  "file": "jk_domain_void.mp3",
+  "dur": 7.54,
+  "speaker": "Sorcerer Voice",
+  "bn": "ডোমেইন এক্সপ্যানশন — আনলিমিটেড ভয়েড। অসীম জ্ঞানে সবাই স্তব্ধ হয়ে যাক।",
+  "en": "Domain Expansion — Unlimited Void. Let infinite knowledge paralyze them all!"
+ },
+ {
+  "id": "jk_boogie",
+  "file": "jk_boogie.mp3",
+  "dur": 3.86,
+  "speaker": "Arif",
+  "bn": "বুগি উগি! তুমি সেখানে, আমি এখানে!",
+  "en": "Boogie Woogie! You over there, me right here!"
+ },
+ {
+  "id": "jk_rct",
+  "file": "jk_rct.mp3",
+  "dur": 5.23,
+  "speaker": "Arif",
+  "bn": "রিভার্সড কার্সড টেকনিক। আমার শরীর আবার সতেজ হয়ে যাও!",
+  "en": "Reverse Cursed Technique. Heal me right back up!"
+ },
+ {
+  "id": "jk_dash",
+  "file": "jk_dash.mp3",
+  "dur": 3.6,
+  "speaker": "Arif",
+  "bn": "স্পীড বাড়াও! ওরা ধরতেই পারবে না!",
+  "en": "Faster! They can't even touch me!"
+ },
+ {
+  "id": "jk_ce_empty",
+  "file": "jk_ce_empty.mp3",
+  "dur": 7.2,
+  "speaker": "Guide",
+  "bn": "কার্সড এনার্জি কমে গেছে! একটু অপেক্ষা করো বা কবর থেকে বের হওয়া অভিশাপ প্রাণীদের শক্তি শুষে নাও।",
+  "en": "Out of cursed energy! Wait a moment or absorb cursed spirits for more energy."
+ },
+ {
+  "id": "jk_cursed_quarter",
+  "file": "jk_cursed_quarter.mp3",
+  "dur": 9.84,
+  "speaker": "Local Guide",
+  "bn": "এই দিকটাই কার্সড কোয়ার্টার, আগে এখানে আইসেকাই টাউন ছিল। এখন এখানে অভিশাপ অভিযাত্রী আর ভয়ঙ্কর কার্সড স্পিরিট ঘুরে বেড়ায়!",
+  "en": "This is the Cursed Quarter, once called Isekai Town. Now cursed spirits and sorcerers roam its streets!"
+ },
+ {
+  "id": "jk_spirit_kill",
+  "file": "jk_spirit_kill.mp3",
+  "dur": 4.87,
+  "speaker": "Arif",
+  "bn": "কার্সড স্পিরিট শেষ! ওর অভিশাপ শক্তিটা নিয়ে নিলাম।",
+  "en": "Cursed spirit exorcised! Its cursed energy is mine now."
+ },
+ {
+  "id": "greet_1",
+  "file": "greet_1.mp3",
+  "dur": 5.93,
+  "speaker": "Pedestrian",
+  "bn": "কেমন আছেন ভাই? আজ ওশান ড্রাইভে সূর্যাস্তটা দারুণ সুন্দর।",
+  "en": "How are you? Sunset on Ocean Drive is gorgeous today."
+ },
+ {
+  "id": "greet_2",
+  "file": "greet_2.mp3",
+  "dur": 3.31,
+  "speaker": "Pedestrian",
+  "bn": "আস্তে চলো ভাই, রাস্তাটা আজ খুব ব্যস্ত।",
+  "en": "Take it easy, the streets are packed today."
+ },
+ {
+  "id": "greet_3",
+  "file": "greet_3.mp3",
+  "dur": 5.62,
+  "speaker": "Pedestrian",
+  "bn": "উত্তরে কার্সড কোয়ার্টারে যাওয়া বন্ধ করে দিচ্ছেন না, সেখানে এখন আজব সব ঘটনা ঘটে!",
+  "en": "Don't go up to the Cursed Quarter, weird things happen up there!"
+ },
+ {
+  "id": "greet_4",
+  "file": "greet_4.mp3",
+  "dur": 6.22,
+  "speaker": "Pedestrian",
+  "bn": "সেই লোকটাকে দেখেছেন? হাত নাড়লেই গাড়ি উড়ে গেল, বলতে কে বিশ্বাস করে!",
+  "en": "Did you see that guy? He waved his hand and cars flew — who would believe it?"
+ },
+ {
+  "id": "chat_1",
+  "file": "chat_1.mp3",
+  "dur": 4.08,
+  "speaker": "Local",
+  "bn": "ইচ্ছে করছে মারিসলের ডাইনারে গরম কফি আর কাবাব খাই।",
+  "en": "I could really go for hot coffee and kebabs at Marisol's diner."
+ },
+ {
+  "id": "chat_2",
+  "file": "chat_2.mp3",
+  "dur": 4.58,
+  "speaker": "Local",
+  "bn": "ভাই, আজকাল শহরে এমন বিস্ফোরণ হয়, মনে হয় যুদ্ধ চলছে।",
+  "en": "There are explosions all over town lately — feels like a warzone."
+ },
+ {
+  "id": "chat_3",
+  "file": "chat_3.mp3",
+  "dur": 5.42,
+  "speaker": "Local",
+  "bn": "সন্ধ্যা নামলে নিওন লাইটগুলো এত সুন্দর লাগে, মনে হয় সিনেমার সেট।",
+  "en": "When night falls, the neon lights look straight out of a movie set."
+ },
+ {
+  "id": "chat_4",
+  "file": "chat_4.mp3",
+  "dur": 5.33,
+  "speaker": "Local",
+  "bn": "পুলিশেরা হেলিকপ্টার নামালে বাঁচা মুশকিল, ছাদের পেছনে লুকিয়ে থাকতে হয়।",
+  "en": "Once police helicopters come out, good luck — you have to hide behind buildings."
+ },
+ {
+  "id": "chat_5",
+  "file": "chat_5.mp3",
+  "dur": 4.2,
+  "speaker": "Local",
+  "bn": "কার্সড কোয়ার্টারের তাভার্নে আগুনের কাছে বসলে ভয় পাওয়া যায়।",
+  "en": "Sitting by the fire in the Cursed Quarter tavern keeps the fear away."
+ },
+ {
+  "id": "chat_6",
+  "file": "chat_6.mp3",
+  "dur": 4.82,
+  "speaker": "Local",
+  "bn": "আগের সপ্তাহে একজন এখান দিয়ে জাদুর বল ছুড়ে হোটেল ভেঙে দিয়েছিল!",
+  "en": "Last week somebody threw a magic ball right through the hotel here!"
+ },
+ {
+  "id": "fear_1",
+  "file": "fear_1.mp3",
+  "dur": 4.01,
+  "speaker": "Pedestrian",
+  "bn": "হায় রে, বিস্ফোরণ! পালাও সবাই পালাও!",
+  "en": "Oh god, an explosion! Run, everyone run!"
+ },
+ {
+  "id": "fear_2",
+  "file": "fear_2.mp3",
+  "dur": 4.34,
+  "speaker": "Pedestrian",
+  "bn": "আবার সেই জাদুকর! দৌড়ে পালাও, এখান থেকে দূরে যাও!",
+  "en": "It's that sorcerer again! Run, get away from here!"
+ },
+ {
+  "id": "fear_3",
+  "file": "fear_3.mp3",
+  "dur": 3.5,
+  "speaker": "Pedestrian",
+  "bn": "আল্লাহ রক্ষা করো! কেউ আমায় মারবে না!",
+  "en": "God save me! Don't shoot!"
+ },
+ {
+  "id": "fear_4",
+  "file": "fear_4.mp3",
+  "dur": 3.91,
+  "speaker": "Pedestrian",
+  "bn": "বিল্ডিং ভেঙে পড়ছে! তাড়াতাড়ি বের হাও!",
+  "en": "Buildings are coming down! Get out fast!"
+ },
+ {
+  "id": "fear_5",
+  "file": "fear_5.mp3",
+  "dur": 3.91,
+  "speaker": "Pedestrian",
+  "bn": "ব্ল্যাক ফ্ল্যাশ? ওটা কি কালো বিদ্যুৎ ছিল!",
+  "en": "Black Flash? Was that black lightning?!"
+ },
+ {
+  "id": "fear_6",
+  "file": "fear_6.mp3",
+  "dur": 3.05,
+  "speaker": "Pedestrian",
+  "bn": "ডোমেইনের ভেতরে ঢুকো না, সব কেটে ফেলবে!",
+  "en": "Don't go inside the domain — it slices everything apart!"
+ },
+ {
+  "id": "jack_1",
+  "file": "jack_1.mp3",
+  "dur": 3.7,
+  "speaker": "Driver",
+  "bn": "এই! আমার গাড়ি ছেড়ে দাও, চোর ছাড়ো!",
+  "en": "Hey! Let go of my car, thief!"
+ },
+ {
+  "id": "jack_2",
+  "file": "jack_2.mp3",
+  "dur": 4.39,
+  "speaker": "Driver",
+  "bn": "এই পাগল, গাড়িটা আমার! পুলিশ ডাকো কেউ!",
+  "en": "Hey psycho, that's my car! Somebody call the cops!"
+ },
+ {
+  "id": "jack_3",
+  "file": "jack_3.mp3",
+  "dur": 4.46,
+  "speaker": "Driver",
+  "bn": "ঠিক আছে ঠিক আছে! নিয়ে যাও, আমার ক্ষতি করো না!",
+  "en": "Okay, okay! Take it, just don't hurt me!"
+ },
+ {
+  "id": "bump_1",
+  "file": "bump_1.mp3",
+  "dur": 2.52,
+  "speaker": "Pedestrian",
+  "bn": "এই ভাই, কোথায় তাকিয়ে চলো?",
+  "en": "Hey man, watch where you're going!"
+ },
+ {
+  "id": "bump_2",
+  "file": "bump_2.mp3",
+  "dur": 2.78,
+  "speaker": "Pedestrian",
+  "bn": "ধীরে চলো, পথটা তোমার একার নয়!",
+  "en": "Slow down, you don't own the sidewalk!"
+ },
+ {
+  "id": "pol_1",
+  "file": "pol_1.mp3",
+  "dur": 6.62,
+  "speaker": "Police Radio",
+  "bn": "সব ইউনিট সতর্ক থাকো। সন্দেহভাজন কার্সড শক্তি ব্যবহার করছে, রাস্তা ধরে অনুসরণ করো!",
+  "en": "All units alert. Suspect is using cursed techniques — pursue on sight!"
+ },
+ {
+  "id": "pol_2",
+  "file": "pol_2.mp3",
+  "dur": 4.94,
+  "speaker": "Police Officer",
+  "bn": "থামো! অস্ত্র নামাও! নইলে গুলি ছোড়া হবে!",
+  "en": "Freeze! Drop your weapon! Or we open fire!"
+ },
+ {
+  "id": "pol_3",
+  "file": "pol_3.mp3",
+  "dur": 4.58,
+  "speaker": "Police Radio",
+  "bn": "হেলিকপ্টার মাঠে উড়ছে। কাউন্টিতে কোনো রাস্তা খালি নয়!",
+  "en": "Helicopter is airborne. Every road in the county is covered!"
+ },
+ {
+  "id": "pol_4",
+  "file": "pol_4.mp3",
+  "dur": 4.75,
+  "speaker": "Police Radio",
+  "bn": "লক্ষ্য দৌড়ে পালাচ্ছে। গাড়ি ঘিরে ধরো, পালাতে দেও না!",
+  "en": "Suspect is fleeing on foot. Box the vehicle in, don't let them escape!"
+ },
+ {
+  "id": "pol_5",
+  "file": "pol_5.mp3",
+  "dur": 5.16,
+  "speaker": "Police Radio",
+  "bn": "সে রাডারের বাইরে চলে গেছে। সব গলি খুঁজো, নিজেদের দেখাও না!",
+  "en": "Target lost off radar. Search every alley, keep eyes open!"
+ },
+ {
+  "id": "pol_6",
+  "file": "pol_6.mp3",
+  "dur": 4.61,
+  "speaker": "Police Officer",
+  "bn": "তুমি ধরা পড়ে গেছো। হাত পেছনে নাও, চলো থানায়!",
+  "en": "You're under arrest. Hands behind your back — move!"
+ },
+ {
+  "id": "customs_1",
+  "file": "customs_1.mp3",
+  "dur": 6.24,
+  "speaker": "Mechanic",
+  "bn": "চিন্তা করো না ভাই, গাড়িটা নতুন পেইন্ট আর মেরামত করে দিচ্ছি, পুলিশ কিছুই বুঝবে না!",
+  "en": "No worries bro — fresh paint and full repair, cops won't recognize a thing!"
+ },
+ {
+  "id": "customs_2",
+  "file": "customs_2.mp3",
+  "dur": 4.82,
+  "speaker": "Mechanic",
+  "bn": "এই কালারটা কেমন লাগছে? একদম নতুন গাড়ি মনে হবে!",
+  "en": "How's this color? Feels like a brand new car, right?"
+ },
+ {
+  "id": "surplus_1",
+  "file": "surplus_1.mp3",
+  "dur": 4.42,
+  "speaker": "Surplus Clerk",
+  "bn": "শক্তিশালী জিনিস চাইলে শটগান নাও, ক্লোজ রেঞ্জে কেউ টিকবে না।",
+  "en": "Want real stopping power? Take the shotgun — nothing walks away up close."
+ },
+ {
+  "id": "surplus_2",
+  "file": "surplus_2.mp3",
+  "dur": 3.84,
+  "speaker": "Surplus Clerk",
+  "bn": "সাথে অরমার বেস্টটাও নাও, বুলেট থেকে জীবন বাঁচাবে।",
+  "en": "Grab an armor vest too — it saves your life from bullets."
+ },
+ {
+  "id": "food_1",
+  "file": "food_1.mp3",
+  "dur": 5.35,
+  "speaker": "Food Vendor",
+  "bn": "গরম গরম টাকো আর ঝাল মশলা! খাও ভাই, তোমার জোশ ফিরে আসবে!",
+  "en": "Hot tacos with spicy masala! Eat up, your strength will come right back!"
+ },
+ {
+  "id": "safe_1",
+  "file": "safe_1.mp3",
+  "dur": 6.05,
+  "speaker": "Motel Manager",
+  "bn": "বিশ্রাম নাও বন্ধু। তোমার টাকা আর অগ্রগতি সব সেভ হয়ে গেছে।",
+  "en": "Rest up, friend. Your cash and progress are all saved safely."
+ },
+ {
+  "id": "tavern_1",
+  "file": "tavern_1.mp3",
+  "dur": 6.82,
+  "speaker": "Tavern Keeper",
+  "bn": "এই অভিযাত্রী, ঢুকে বসো! এখানে জ্বলছে মিষ্টি আগুন, আর রান্না হচ্ছে কারি!",
+  "en": "Come in and sit, traveler! The hearth is warm and the curry is cooking!"
+ },
+ {
+  "id": "tavern_2",
+  "file": "tavern_2.mp3",
+  "dur": 5.93,
+  "speaker": "Blacksmith",
+  "bn": "আগুন না জ্বললে ধাতু নরম হয় না। আমার হাতুড়ি শুনলে পাহাড়ও ভেঙে পড়ে!",
+  "en": "Without fire, steel won't bend. Mountains crumble at the sound of my hammer!"
+ },
+ {
+  "id": "potion_1",
+  "file": "potion_1.mp3",
+  "dur": 6.6,
+  "speaker": "Potion Witch",
+  "bn": "নীল ঘুমপাড়ানি পুষ্টি নয়, এই কার্সড এনার্জির ঝলক দেখছো? এক ফোঁটায় পাহাড় উড়ে যায়!",
+  "en": "Not sleeping medicine — see that cursed glow? One drop sends mountains flying!"
+ },
+ {
+  "id": "mage_1",
+  "file": "mage_1.mp3",
+  "dur": 6.43,
+  "speaker": "Guild Elder",
+  "bn": "শিখে নাও ছাত্র: লাল ঠেলে দেয়, নীল টানে আনে, আর হলো পার্পেল সব অস্তিত্ব মুছে ফেলে।",
+  "en": "Listen well, student: Red pushes away, Blue pulls in, and Hollow Purple erases existence itself."
+ },
+ {
+  "id": "taxi_pick_1",
+  "file": "taxi_pick_1.mp3",
+  "dur": 5.86,
+  "speaker": "Passenger",
+  "bn": "ভাই, মারিসলের ডাইনারে যাওয়া যাবে? সময়ের আগে পৌঁছে দিলে বাড়তি টিপ পাবে।",
+  "en": "Hey, can you take me to Marisol's diner? Early arrival means a big tip!"
+ },
+ {
+  "id": "taxi_pick_2",
+  "file": "taxi_pick_2.mp3",
+  "dur": 4.92,
+  "speaker": "Passenger",
+  "bn": "ক্লাব নোভাতে নামাও দয়া করে। আজ রাতে বড় পার্টি আছে!",
+  "en": "Drop me at Club Nova please. Huge party tonight!"
+ },
+ {
+  "id": "taxi_pick_3",
+  "file": "taxi_pick_3.mp3",
+  "dur": 5.04,
+  "speaker": "Passenger",
+  "bn": "ওশান ড্রাইভের সবচেয়ে সুন্দর জায়গায় নামাও, সমুদ্র দেখতে চাই।",
+  "en": "Drop me somewhere scenic on Ocean Drive, I want to see the ocean."
+ },
+ {
+  "id": "taxi_drop_1",
+  "file": "taxi_drop_1.mp3",
+  "dur": 6.65,
+  "speaker": "Passenger",
+  "bn": "বাহ! কী দারুণ ড্রাইভ! এই নাও বাড়তি টিপ, সবসময় তোমাকে পাওয়া গেলে ভালো!",
+  "en": "Wow, what a ride! Here's a bonus tip — wish I got you every time!"
+ },
+ {
+  "id": "taxi_drop_2",
+  "file": "taxi_drop_2.mp3",
+  "dur": 3.29,
+  "speaker": "Passenger",
+  "bn": "নিরাপদে সময়ে পৌঁছে দিলে, ধন্যবাদ ভাই!",
+  "en": "Safe and on time — thanks man!"
+ },
+ {
+  "id": "race_1",
+  "file": "race_1.mp3",
+  "dur": 3.48,
+  "speaker": "Race Announcer",
+  "bn": "তিন, দুই, এক... রেস শুরু করো!",
+  "en": "Three, two, one... start your engines!"
+ },
+ {
+  "id": "race_2",
+  "file": "race_2.mp3",
+  "dur": 2.86,
+  "speaker": "Race Announcer",
+  "bn": "গ্যাস পুরো খুলে দাও, পিছিয়ে পড়ো না!",
+  "en": "Floor it, don't fall behind!"
+ },
+ {
+  "id": "stunt_1",
+  "file": "stunt_1.mp3",
+  "dur": 4.58,
+  "speaker": "Arif",
+  "bn": "উড়ে গেলাম! এই স্টান্ট দেখে সবাই চোখ কপালে তুলবে!",
+  "en": "We flew! Everyone's jaws just hit the floor!"
+ },
+ {
+  "id": "stunt_2",
+  "file": "stunt_2.mp3",
+  "dur": 6.14,
+  "speaker": "Radio DJ",
+  "bn": "আওয়ারে হিরো আবার বিল্ডিং পেরিয়ে উড়ে গেল! সানসেট রেডিও অসাধারণ লেগেছে!",
+  "en": "Our hero just jumped clean over the block! Sunset Radio loves it!"
+ },
+ {
+  "id": "heal_pickup",
+  "file": "heal_pickup.mp3",
+  "dur": 3.79,
+  "speaker": "Guide",
+  "bn": "শক্তি ফিরে এসেছে! এবার আবার লড়ো।",
+  "en": "Strength restored — get back in there!"
+ },
+ {
+  "id": "busted_bn",
+  "file": "busted_bn.mp3",
+  "dur": 5.62,
+  "speaker": "Police",
+  "bn": "গেম শেষ বন্ধু। তোমার শক্তিশালী হাতকড়া, চলো কাউন্টি জেলখানায়।",
+  "en": "Game over, friend. Enjoy the cuffs — county lockup is waiting."
+ },
+ {
+  "id": "wasted_bn",
+  "file": "wasted_bn.mp3",
+  "dur": 5.04,
+  "speaker": "Arif",
+  "bn": "সানসেট কাউন্টি... আমাকে আবার দাঁড় করাতে হবে...",
+  "en": "Sunset County... I'll be back on my feet..."
+ },
+ {
+  "id": "win_bn",
+  "file": "win_bn.mp3",
+  "dur": 5.71,
+  "speaker": "Marisol",
+  "bn": "জয় তোমার! আজ রাতে পুরো সমুদ্রতীরে আলো জ্বলুক, আমাদের রাজা ফিরে এসেছে!",
+  "en": "Victory is yours! Light up the whole coast tonight — our king has returned!"
+ }
+]
